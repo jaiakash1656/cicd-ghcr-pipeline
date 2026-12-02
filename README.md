@@ -81,3 +81,21 @@ Status: Downloaded newer image for ghcr.io/jaiakash1656/cicd-ghcr-pipeline:lates
 
 #### Passing CI/CD Pipeline Screenshot
 ![Passing CI/CD Pipeline](docs/screenshots/ci-success.png)
+
+### Failure Drill Excerpt (`46854221170`, PR #2)
+
+- [Failure Run Log](docs/logs/failure-run.txt) (`46854221170`)
+- [Failure Jobs JSON](docs/logs/failure-jobs.json) (`46854221170`)
+- [Open Failing PR #2](https://github.com/jaiakash1656/cicd-ghcr-pipeline/pull/2) *(intentionally unmerged)*
+
+```text
+Lint (Black & Flake8): success
+Test (py3.11): failure
+Test (py3.12): failure
+Notify on Failure: success
+Build & Smoke Test Container: skipped
+Publish to GHCR: skipped
+```
+
+#### Failure Drill Screenshot (Build & Publish Skipped)
+![Failure Drill Blocking Build and Publish](docs/screenshots/ci-failure-blocked.png)
