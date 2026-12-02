@@ -157,7 +157,8 @@ jobs:
           provenance: true
 
       - name: Print published image digest
-        run: echo "Image digest: ${{ steps.push.outputs.digest }}"
+        run: |
+          echo "Image digest: ${{ steps.push.outputs.digest }}"
 
   notify-failure:
     name: Notify on Failure
