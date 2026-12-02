@@ -1,0 +1,26 @@
+latest: Pulling from jaiakash1656/cicd-ghcr-pipeline
+12331d626ae4: Pulling fs layer
+9b349f259076: Pulling fs layer
+3e6443547539: Pulling fs layer
+6331f76941d5: Pulling fs layer
+44136fa355b3: Already exists
+5c45d2e5706a: Download complete
+12331d626ae4: Download complete
+9b349f259076: Download complete
+3e6443547539: Download complete
+9b349f259076: Pull complete
+3e6443547539: Pull complete
+6331f76941d5: Download complete
+12331d626ae4: Pull complete
+6331f76941d5: Pull complete
+Digest: sha256:5cf43a9dccf3b04019910d6101da4bedfe1aee84547f1f60750c6360f9f5b146
+Status: Downloaded newer image for ghcr.io/jaiakash1656/cicd-ghcr-pipeline:latest
+ghcr.io/jaiakash1656/cicd-ghcr-pipeline:latest
+
+=== docker run & curl /health + / ===
+9054329dd92db16a7f1ab90821ec38d90b35645a51695d90cbad8943214bfdcb
+{"status":"ok"}
+
+{"message":"Hello from cicd-ghcr-pipeline!"}
+
+verify-ghcr

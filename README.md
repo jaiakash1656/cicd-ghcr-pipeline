@@ -49,4 +49,35 @@ Published package: https://github.com/jaiakash1656/cicd-ghcr-pipeline/pkgs/conta
 
 ## Run logs
 
-_Real pipeline run logs, pull verification, and failure-drill evidence will be embedded below._
+Real logs from GitHub Actions and local `ghcr.io` verification are archived in `docs/logs/`:
+
+- [Success Run Log](docs/logs/success-run.txt) (`46853482112`)
+- [Success Jobs JSON](docs/logs/success-jobs.json) (`46853482112`)
+- [Pull & Run Verification](docs/logs/pull-and-run.txt)
+
+### Passing Pipeline Excerpt (`46853482112`)
+
+```text
+Lint (Black & Flake8): success
+Test (py3.11): success
+Test (py3.12): success
+Build & Smoke Test Container: success
+Publish to GHCR: success
+Notify on Failure: skipped
+```
+
+Published tags:
+- `ghcr.io/jaiakash1656/cicd-ghcr-pipeline:e9612e2`
+- `ghcr.io/jaiakash1656/cicd-ghcr-pipeline:latest`
+- `ghcr.io/jaiakash1656/cicd-ghcr-pipeline:main`
+
+Unauthenticated `docker pull` & `curl`:
+```text
+Digest: sha256:5cf43a9dccf3b04019910d6101da4bedfe1aee84547f1f60750c6360f9f5b146
+Status: Downloaded newer image for ghcr.io/jaiakash1656/cicd-ghcr-pipeline:latest
+{"status":"ok"}
+{"message":"Hello from cicd-ghcr-pipeline!"}
+```
+
+#### Passing CI/CD Pipeline Screenshot
+![Passing CI/CD Pipeline](docs/screenshots/ci-success.png)
