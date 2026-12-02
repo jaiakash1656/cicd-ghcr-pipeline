@@ -1,0 +1,102 @@
+Test (py3.11)	Run unit tests with Pytest	﻿2026-12-02T09:45:58.9488345Z ##[group]Run pytest -v --cov=app --cov-report=term-missing
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9488737Z [36;1mpytest -v --cov=app --cov-report=term-missing[0m
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9519006Z shell: /usr/bin/bash -e {0}
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9519245Z env:
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9519417Z   REGISTRY: ghcr.io
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9519641Z   IMAGE_NAME: jaiakash1656/cicd-ghcr-pipeline
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9519969Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9520340Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9520709Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9521024Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9521528Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9521862Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:45:58.9522146Z ##[endgroup]
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.5905570Z ============================= test session starts ==============================
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.5906552Z platform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.5907203Z cachedir: .pytest_cache
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.5907623Z rootdir: /home/runner/work/cicd-ghcr-pipeline/cicd-ghcr-pipeline
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.5908067Z configfile: setup.cfg
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.5908348Z testpaths: tests
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.5908661Z plugins: cov-5.0.0, platformdirs-4.14.9
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7415549Z collecting ... collected 2 items
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7415910Z 
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7480531Z tests/test_app.py::test_index PASSED                                     [ 50%]
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7750998Z tests/test_app.py::test_health FAILED                                    [100%]
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7751585Z 
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7751751Z =================================== FAILURES ===================================
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7752115Z _________________________________ test_health __________________________________
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7752380Z 
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7752514Z     def test_health() -> None:
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7752770Z         """Verify GET /health returns 200 and status ok."""
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7753038Z         client = app.test_client()
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7753286Z         response = client.get("/health")
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7753530Z >       assert response.status_code == 500
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7753761Z E       assert 200 == 500
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7754028Z E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7754248Z 
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7754342Z tests/test_app.py:18: AssertionError
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7754485Z 
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7754641Z ---------- coverage: platform linux, python 3.11.18-final-0 ----------
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7754955Z Name              Stmts   Miss  Cover   Missing
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7755212Z -----------------------------------------------
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7755467Z app/__init__.py       0      0   100%
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7755705Z app/main.py           8      0   100%
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7755932Z -----------------------------------------------
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7756162Z TOTAL                 8      0   100%
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7756296Z 
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7756424Z =========================== short test summary info ============================
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7756764Z FAILED tests/test_app.py::test_health - assert 200 == 500
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7757098Z  +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.7757429Z ========================= 1 failed, 1 passed in 0.19s ==========================
+Test (py3.11)	Run unit tests with Pytest	2026-12-02T09:46:00.8336854Z ##[error]Process completed with exit code 1.
+Test (py3.12)	Run unit tests with Pytest	﻿2026-12-02T09:46:07.3004281Z ##[group]Run pytest -v --cov=app --cov-report=term-missing
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3004999Z [36;1mpytest -v --cov=app --cov-report=term-missing[0m
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3035538Z shell: /usr/bin/bash -e {0}
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3035832Z env:
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3036065Z   REGISTRY: ghcr.io
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3036358Z   IMAGE_NAME: jaiakash1656/cicd-ghcr-pipeline
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3036722Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3037122Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3037494Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3037873Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3038228Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3038561Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:07.3038897Z ##[endgroup]
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.2630432Z ============================= test session starts ==============================
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.2631618Z platform linux -- Python 3.12.16, pytest-8.3.3, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.2632316Z cachedir: .pytest_cache
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.2632760Z rootdir: /home/runner/work/cicd-ghcr-pipeline/cicd-ghcr-pipeline
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.2633309Z configfile: setup.cfg
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.2633731Z testpaths: tests
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.2634062Z plugins: platformdirs-4.14.9, cov-5.0.0
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4452441Z collecting ... collected 2 items
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4452741Z 
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4661863Z tests/test_app.py::test_index PASSED                                     [ 50%]
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4890827Z tests/test_app.py::test_health FAILED                                    [100%]
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4891685Z 
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4891951Z =================================== FAILURES ===================================
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4892956Z _________________________________ test_health __________________________________
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4893452Z 
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4893719Z     def test_health() -> None:
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4894309Z         """Verify GET /health returns 200 and status ok."""
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4894935Z         client = app.test_client()
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4895485Z         response = client.get("/health")
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4896119Z >       assert response.status_code == 500
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4896662Z E       assert 200 == 500
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4897287Z E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4897826Z 
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4898055Z tests/test_app.py:18: AssertionError
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4898386Z 
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4898750Z ---------- coverage: platform linux, python 3.12.16-final-0 ----------
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4899516Z Name              Stmts   Miss  Cover   Missing
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4900181Z -----------------------------------------------
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4900769Z app/__init__.py       0      0   100%
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4901492Z app/main.py           8      0   100%
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4902050Z -----------------------------------------------
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4902678Z TOTAL                 8      0   100%
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4902990Z 
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4903290Z =========================== short test summary info ============================
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4904093Z FAILED tests/test_app.py::test_health - assert 200 == 500
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4904852Z  +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.4905723Z ========================= 1 failed, 1 passed in 0.23s ==========================
+Test (py3.12)	Run unit tests with Pytest	2026-12-02T09:46:08.5324239Z ##[error]Process completed with exit code 1.
