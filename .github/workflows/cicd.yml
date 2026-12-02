@@ -158,3 +158,32 @@ jobs:
 
       - name: Print published image digest
         run: echo "Image digest: ${{ steps.push.outputs.digest }}"
+
+  notify-failure:
+    name: Notify on Failure
+    needs: [lint, test, build, publish]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create GitHub Issue for CI/CD failure
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "CI/CD failed on ${{ github.sha }}" \
+            --body "Automated CI/CD run failed. Inspect logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Send optional webhook notification
+        env:
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+        run: |
+          if [ -n "$NOTIFY_WEBHOOK_URL" ]; then
+            curl -sf -X POST -H "Content-Type: application/json" \
+              -d '{"text":"CI/CD failed on ${{ github.repository }} (${{ github.sha }})"}' \
+              "$NOTIFY_WEBHOOK_URL"
+          else
+            echo "NOTIFY_WEBHOOK_URL secret not configured; skipping webhook."
+          fi
